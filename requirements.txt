@@ -1,0 +1,9 @@
+datasets
+librosa
+numpy
+pandas
+scikit-learn
+torch
+transformers
+tqdm
+xgboost
