@@ -356,3 +356,14 @@ prediction = "endpoint" if proba >= 0.36 else "continue"
 ```
 
 The notebook uses an optimized endpoint threshold of `0.36`.
+
+## Future prospects
+
+The results above are offline scores on clips. In a live voice agent, end-of-turn detection trades response latency against cutting the speaker off. Next steps:
+
+1. **The baseline that ships in practice.** Add Silero VAD with a silence timeout (300, 500 and 800 ms). The model has to beat this, not only the handcrafted features.
+2. **A streaming metric.** For each turn end, measure the time to decision and the false cut-in rate, and plot the model and the VAD timeouts on the same curve.
+3. **Streaming inference.** Run on a sliding 1–2 s window. Measure Whisper Tiny encoder latency on CPU, then try a quantized ONNX export or a smaller encoder, with a p95 target of about 50 ms.
+4. **Per-language results and text fusion.** The data is multilingual, so report results per language (Hindi included). Then test adding the partial ASR transcript as an input, as an ablation.
+5. **Code, not only a notebook.** Move the pipeline into `src/` with tests and a small inference API.
+6. **Use it in a live agent.** Plug it into [Guru](https://github.com/prateek-mehra/guru) so a learner can interrupt hands-free instead of pressing `M`.
